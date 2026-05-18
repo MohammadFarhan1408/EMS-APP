@@ -28,11 +28,24 @@ export const useEmployeeStore = create<EmployeeState>()(
       filterDepartment: "All",
       refreshEmployees: async () => {
         set({ loading: true, error: null });
+
         try {
           const employees = await employeeService.getEmployees();
-          set({ employees, loading: false });
+
+          console.log("EMPLOYEES RESPONSE:", employees);
+
+          set({
+            employees: Array.isArray(employees) ? employees : [],
+            loading: false,
+          });
         } catch (error) {
-          set({ error: "Unable to load employees.", loading: false });
+          console.log(error);
+
+          set({
+            error: "Unable to load employees.",
+            loading: false,
+            employees: [],
+          });
         }
       },
       setSearchTerm: (value) => set({ searchTerm: value }),

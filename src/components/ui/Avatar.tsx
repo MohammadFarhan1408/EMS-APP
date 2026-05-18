@@ -1,10 +1,10 @@
 import { Image } from "react-native";
 import styled from "styled-components/native";
 
-const Container = styled.View`
-  width: ${({ size }: { size: number }) => size}px;
-  height: ${({ size }: { size: number }) => size}px;
-  border-radius: ${({ size }: { size: number }) => size / 2}px;
+const Container = styled.View<{ size: number }>`
+  width: ${({ size }) => size}px;
+  height: ${({ size }) => size}px;
+  border-radius: ${({ size }) => size / 2}px;
   overflow: hidden;
   border-width: 2px;
   border-color: ${({ theme }) => theme.border};

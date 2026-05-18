@@ -1,6 +1,6 @@
 import { useAuthStore } from "@/store/authStore";
-import { Tabs, useRouter } from "expo-router";
-import { useEffect } from "react";
+import { Tabs } from "expo-router";
+// import { useEffect } from "react";
 import { ActivityIndicator } from "react-native";
 import styled from "styled-components/native";
 
@@ -12,15 +12,15 @@ const Loader = styled.View`
 `;
 
 const TabLayout = () => {
-  const router = useRouter();
+  //   const router = useRouter();
   const user = useAuthStore((state) => state.user);
   const isReady = useAuthStore((state) => state.isReady);
 
-  useEffect(() => {
-    if (isReady && !user) {
-      router.replace("/login");
-    }
-  }, [isReady, user, router]);
+  //   useEffect(() => {
+  //     if (isReady && !user) {
+  //       router.replace("/login");
+  //     }
+  //   }, [isReady, user, router]);
 
   if (!isReady || !user) {
     return (
