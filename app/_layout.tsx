@@ -1,14 +1,39 @@
-import React from 'react';
-import { Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Toast from "@/components/ui/Toast";
+import AppProvider from "@/providers/AppProvider";
+import { useAuthStore } from "@/store/authStore";
+import { Slot } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import styled from "styled-components/native";
 
+const RootShell = styled(GestureHandlerRootView)`
+  flex: 1;
+  background-color: ${({ theme }) => theme.background};
+`;
+
+const Content = styled.View`
+  flex: 1;
+`;
 
 const RootLayout = () => {
-  return (
-    <SafeAreaView>
-      <Text>Hello World! Arrow</Text>
-    </SafeAreaView>
-  );
-}
+  const restoreSession = useAuthStore((state) => state.restoreSession);
 
-export default RootLayout
+  useEffect(() => {
+    restoreSession();
+  }, [restoreSession]);
+
+  return (
+    <AppProvider>
+      <RootShell>
+        <Content>
+          <Slot />
+          <Toast />
+          <StatusBar style="auto" />
+        </Content>
+      </RootShell>
+    </AppProvider>
+  );
+};
+
+export default RootLayout;
